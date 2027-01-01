@@ -361,7 +361,7 @@ function LoginScreen({ apiBaseUrl, setApiBaseUrl, onAuthenticated }) {
               value={apiBaseUrl}
               onChange={(e) => setApiBaseUrl(e.target.value)}
               className="w-full bg-[#0B0D11] border border-[#232936] rounded px-3 py-2 text-sm text-slate-200 font-mono focus:outline-none focus:border-blue-500"
-              placeholder="http://127.0.0.1:8000"
+              placeholder="Same-origin proxy (/api -> 127.0.0.1:8000)"
             />
           </div>
 
@@ -433,11 +433,7 @@ function LoginScreen({ apiBaseUrl, setApiBaseUrl, onAuthenticated }) {
 // ============================================================================
 export default function App() {
   const [apiBaseUrl, setApiBaseUrl] = useState('');
-  const [session, setSession] = useState({
-    mode: 'live',
-    token: null,
-    user: { username: 'admin', role: 'Lab Administrator' },
-  });
+  const [session, setSession] = useState(null);
   const [activeTab, setActiveTab] = useState('overview');
 
   // Core state
